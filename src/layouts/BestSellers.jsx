@@ -4,7 +4,6 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import Container from '../components/Container'
-import Flex from '../components/Flex'
 import Products from '../components/common/Products'
 import CategoryPills from '../components/common/CategoryPills'
 import useCartStore from '../store/useCartStore'
@@ -56,23 +55,23 @@ const BestSellers = () => {
       : products.filter((item) => item.category === activeCategory)
 
   return (
-    <section className="bg-[#F4F1EA] pt-12 pb-24">
+    <section className="bg-[#F4F1EA] pt-10 sm:pt-12 pb-14 sm:pb-24">
       <Container>
         {/* heading & controls */}
-        <div className="mb-10">
-          <Flex className="justify-between items-end gap-6 flex-wrap">
+        <div className="mb-8 sm:mb-10">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 lg:gap-6">
             <div className="heading">
-              <div className="naming flex flex-col gap-y-3">
-                <p className="uppercase font-lume font-semibold text-[#6B675F] text-[14px]">
+              <div className="naming flex flex-col gap-y-2 sm:gap-y-3">
+                <p className="uppercase font-lume font-semibold text-[#6B675F] text-[13px] sm:text-[14px]">
                   curated for you
                 </p>
-                <h3 className="font-instrument text-[72px] leading-none text-[#111111]">
+                <h3 className="font-instrument text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-[#111111]">
                   Best sellers<span className="italic"> this week</span>
                 </h3>
               </div>
             </div>
 
-            <div className="controls flex items-center gap-x-4 flex-wrap">
+            <div className="controls w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-3 sm:gap-x-4">
               <CategoryPills
                 categories={categories}
                 activeCategory={activeCategory}
@@ -100,7 +99,7 @@ const BestSellers = () => {
                 </button>
               </div>
             </div>
-          </Flex>
+          </div>
         </div>
 
         {/* loading skeleton */}

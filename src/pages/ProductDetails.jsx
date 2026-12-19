@@ -362,7 +362,7 @@ const ProductDetails = () => {
 
               {/* Title + Share / Wishlist */}
               <div className="flex items-start justify-between gap-4 mb-3">
-                <h1 className="font-instrument text-[48px] sm:text-[58px] leading-[1.02] text-[#111111]">
+                <h1 className="font-instrument text-[40px] sm:text-[48px] lg:text-[58px] leading-[1.02] text-[#111111]">
                   {formatTitle(product.title)}
                 </h1>
 
@@ -482,7 +482,7 @@ const ProductDetails = () => {
               )}
 
               {/* Quantity + Add to bag */}
-              <div className="flex items-center gap-3 mb-3">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 mb-3">
                 <div className="flex items-center bg-white border border-[#E2DDD2] rounded-full px-2 py-1.5 shrink-0">
                   <button
                     type="button"
@@ -513,7 +513,7 @@ const ProductDetails = () => {
                   type="button"
                   disabled={!product.inStock}
                   onClick={handleAddToBag}
-                  className="flex-1 flex items-center justify-center gap-2 bg-[#111111] text-white rounded-full py-3.5 px-6 text-[15px] font-semibold hover:bg-[#D8F352] hover:text-[#111111] transition-colors duration-300 ease-in-out cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex-1 min-w-[200px] flex items-center justify-center gap-2 bg-[#111111] text-white rounded-full py-3.5 px-6 text-[15px] font-semibold hover:bg-[#D8F352] hover:text-[#111111] transition-colors duration-300 ease-in-out cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {addedToBag ? (
                     <>

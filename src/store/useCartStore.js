@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+// Global shopping bag store (auto-saved to localStorage as "lume_cart")
 const useCartStore = create(
   persist(
     (set) => ({
@@ -10,6 +11,7 @@ const useCartStore = create(
       giftNote: '',
       promoCode: '',
 
+      // Add a product (or increase quantity if same id + color + size exists)
       addToCart: (product, options = {}) =>
         set((state) => {
           const color = options.color || product.colorNames?.[0] || 'Default'
@@ -21,9 +23,7 @@ const useCartStore = create(
           if (existing) {
             return {
               items: state.items.map((item) =>
-                item.key === key
-                  ? { ...item, quantity: item.quantity + qty }
-                  : item
+                item.key === key ? { ...item, quantity: item.quantity + qty } : item
               ),
             }
           }
@@ -61,6 +61,7 @@ const useCartStore = create(
           }
         }),
 
+      // Change item quantity (clamped between 1 and stock)
       updateQuantity: (key, nextQty) =>
         set((state) => ({
           items: state.items.map((item) => {
@@ -70,11 +71,13 @@ const useCartStore = create(
           }),
         })),
 
+      // Remove one item from the bag
       removeFromCart: (key) =>
         set((state) => ({
           items: state.items.filter((item) => item.key !== key),
         })),
 
+      // Move an item from the bag to Saved for later
       saveForLater: (item) =>
         set((state) => ({
           savedItems: state.savedItems.some((s) => s.key === item.key)
@@ -83,14 +86,13 @@ const useCartStore = create(
           items: state.items.filter((i) => i.key !== item.key),
         })),
 
+      // Move a saved item back into the bag
       moveToBag: (item) =>
         set((state) => {
           const existing = state.items.find((i) => i.key === item.key)
           const nextItems = existing
             ? state.items.map((i) =>
-                i.key === item.key
-                  ? { ...i, quantity: i.quantity + item.quantity }
-                  : i
+                i.key === item.key ? { ...i, quantity: i.quantity + item.quantity } : i
               )
             : [...state.items, item]
 
@@ -100,6 +102,7 @@ const useCartStore = create(
           }
         }),
 
+      // Toggle gift wrap ($6) or save gift note
       setGiftWrap: (value) =>
         set((state) => ({
           giftWrap: typeof value === 'function' ? value(state.giftWrap) : value,
@@ -107,13 +110,14 @@ const useCartStore = create(
 
       setGiftNote: (giftNote) => set({ giftNote }),
 
+      // Save or clear applied promo code
       setPromoCode: (promoCode) => set({ promoCode }),
 
-      clearCart: () => set({ items: [], giftWrap: false, giftNote: '', promoCode: '' }),
+      // Reset cart after placing an order
+      clearCart: () =>
+        set({ items: [], giftWrap: false, giftNote: '', promoCode: '' }),
     }),
-    {
-      name: 'lume_cart',
-    }
+    { name: 'lume_cart' }
   )
 )
 

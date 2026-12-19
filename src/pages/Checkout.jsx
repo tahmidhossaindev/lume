@@ -202,30 +202,30 @@ const Checkout = () => {
           {/* Left Column: Checkout Steps */}
           <div className="lg:col-span-7 flex flex-col gap-6 font-lume">
             <div>
-              <h1 className="font-instrument text-[48px] sm:text-[58px] leading-[1.05] text-[#111111] mb-7">
+              <h1 className="font-instrument text-[40px] sm:text-[50px] lg:text-[58px] leading-[1.05] text-[#111111] mb-6 sm:mb-7">
                 Almost there — <span className="italic">let’s get it to you.</span>
               </h1>
 
               {/* Express payment row */}
-              <div className="grid grid-cols-3 gap-3 mb-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
                 <button
                   type="button"
                   onClick={() => setPaymentTab('card')}
-                  className="rounded-full bg-[#111111] text-white py-3.5 px-4 text-[15px] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                  className="rounded-full bg-[#111111] text-white py-3 sm:py-3.5 px-2 sm:px-4 text-[13px] sm:text-[15px] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   Apple Pay
                 </button>
                 <button
                   type="button"
                   onClick={() => setPaymentTab('klarna')}
-                  className="rounded-full bg-white border border-[#E2DDD2] text-[#111111] py-3.5 px-4 text-[15px] font-semibold hover:border-[#111111] transition-colors cursor-pointer"
+                  className="rounded-full bg-white border border-[#E2DDD2] text-[#111111] py-3 sm:py-3.5 px-2 sm:px-4 text-[13px] sm:text-[15px] font-semibold hover:border-[#111111] transition-colors cursor-pointer"
                 >
                   G Pay
                 </button>
                 <button
                   type="button"
                   onClick={() => setPaymentTab('paypal')}
-                  className="rounded-full bg-[#D2F25C] text-[#111111] py-3.5 px-4 text-[15px] font-semibold hover:bg-[#111111] hover:text-[#D2F25C] transition-colors cursor-pointer"
+                  className="rounded-full bg-[#D2F25C] text-[#111111] py-3 sm:py-3.5 px-2 sm:px-4 text-[13px] sm:text-[15px] font-semibold hover:bg-[#111111] hover:text-[#D2F25C] transition-colors cursor-pointer"
                 >
                   PayPal
                 </button>
@@ -514,7 +514,7 @@ const Checkout = () => {
               </div>
 
               {/* Payment method tabs */}
-              <div className="grid grid-cols-3 gap-2.5 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
                 <button
                   type="button"
                   onClick={() => setPaymentTab('card')}

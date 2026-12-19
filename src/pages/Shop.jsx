@@ -26,6 +26,7 @@ import {
   FILTER_MATERIALS,
   FILTER_SIZES,
   fetchProducts,
+  searchProducts,
 } from '../services/productsApi'
 import useCartStore from '../store/useCartStore'
 
@@ -47,8 +48,10 @@ const SORT_OPTIONS = [
 
 const Shop = () => {
   const addToCart = useCartStore((state) => state.addToCart)
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const initialCategory = searchParams.get('category')
+  const searchQuery = searchParams.get('search') || ''
+  const viewParam = searchParams.get('view') || ''
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -69,6 +72,7 @@ const Shop = () => {
   const [sortBy, setSortBy] = useState('featured')
   const [viewMode, setViewMode] = useState('grid')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -77,10 +81,15 @@ const Shop = () => {
       setLoading(true)
       setError(null)
       try {
-        const items = await fetchProducts({
-          limit: 36,
-          signal: controller.signal,
-        })
+        const items = searchQuery.trim()
+          ? await searchProducts(searchQuery, {
+              limit: 36,
+              signal: controller.signal,
+            })
+          : await fetchProducts({
+              limit: 36,
+              signal: controller.signal,
+            })
         setProducts(items)
 
         if (items.length > 0) {
@@ -102,7 +111,7 @@ const Shop = () => {
 
     loadProducts()
     return () => controller.abort()
-  }, [retryKey])
+  }, [retryKey, searchQuery])
 
   // Price bounds derived from API data
   const priceBounds = useMemo(() => {
@@ -178,6 +187,11 @@ const Shop = () => {
     setSelectedMaterials([])
     setInStockOnly(false)
     setVisibleCount(PAGE_SIZE)
+    if (searchQuery) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('search')
+      setSearchParams(next)
+    }
   }
 
   // Apply all filters & sorting
@@ -252,6 +266,17 @@ const Shop = () => {
 
   // Active filter chips
   const activeChips = []
+  if (searchQuery.trim()) {
+    activeChips.push({
+      key: 'search',
+      label: `Search: “${searchQuery.trim()}”`,
+      onRemove: () => {
+        const next = new URLSearchParams(searchParams)
+        next.delete('search')
+        setSearchParams(next)
+      },
+    })
+  }
   selectedCategories.forEach((cat) =>
     activeChips.push({
       key: `cat-${cat}`,
@@ -317,7 +342,13 @@ const Shop = () => {
       : [{ label: 'Home', to: '/' }, { label: 'Shop' }]
 
   const headingTitle =
-    selectedCategories.length === 1 ? selectedCategories[0] : 'Shop'
+    selectedCategories.length === 1
+      ? selectedCategories[0]
+      : viewParam === 'new-in'
+        ? 'New arrivals'
+        : viewParam === 'collections'
+          ? 'All'
+          : 'Shop'
 
   const priceSpan = Math.max(1, priceBounds.max - priceBounds.min)
   const minTrackPercent = ((priceRange[0] - priceBounds.min) / priceSpan) * 100
@@ -398,9 +429,31 @@ const Shop = () => {
         />
 
         {/* Two-column layout: Sidebar + Products */}
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+          {/* Mobile / Tablet Filters Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="flex lg:hidden items-center justify-between w-full bg-white border border-[#E2DDD2] rounded-2xl px-5 py-3.5 font-lume text-[14px] font-semibold text-[#111111] cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2">
+              <FiSliders size={16} />
+              <span>
+                {mobileFiltersOpen ? 'Hide filters' : 'Show filters'}
+                {activeChips.length > 0 ? ` (${activeChips.length})` : ''}
+              </span>
+            </span>
+            <span className="text-[12px] text-[#6B675F] underline">
+              {mobileFiltersOpen ? 'Close' : 'Open'}
+            </span>
+          </button>
+
           {/* Left Filters Sidebar */}
-          <aside className="w-full lg:w-64 shrink-0 font-lume">
+          <aside
+            className={`${
+              mobileFiltersOpen ? 'block' : 'hidden'
+            } lg:block w-full lg:w-64 shrink-0 font-lume`}
+          >
             <div className="flex items-center justify-between pb-4 border-b border-[#E2DDD2]">
               <div className="flex items-center gap-2 text-[#111111] font-semibold text-[16px]">
                 <FiSliders size={16} />

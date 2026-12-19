@@ -54,7 +54,7 @@ const MayLike = ({ currentProductId }) => {
         {/* heading */}
         <div className="mb-10">
           <Flex className="justify-between items-end gap-6 flex-wrap">
-            <h2 className="font-instrument text-[52px] sm:text-[64px] leading-none text-[#111111]">
+            <h2 className="font-instrument text-[42px] sm:text-[54px] lg:text-[64px] leading-none text-[#111111]">
               You may <span className="italic">also like</span>
             </h2>
 
