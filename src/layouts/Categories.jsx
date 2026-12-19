@@ -53,9 +53,9 @@ const Categories = () => {
 
               <Link
                 to="/shop"
-                className="productPreview block bg-white/80 backdrop-blur-md border border-white rounded-2xl sm:rounded-3xl absolute bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 p-2 sm:p-2.5"
+                className="productPreview block bg-white/80 backdrop-blur-md border border-white rounded-2xl sm:rounded-3xl absolute bottom-4 left-4 right-4 lg:bottom-5 lg:left-5 lg:right-5 p-2 sm:p-2.5"
               >
-                <Flex className="gap-x-3 sm:gap-x-3.5 justify-between sm:justify-start">
+                <Flex className="gap-x-3 justify-between">
                   <div className="flex items-center gap-x-3">
                     <div className="productImage bg-[#D8B696] rounded-xl w-13 h-13 sm:w-16 sm:h-16 shrink-0" />
                     <div className="info flex flex-col gap-y-0.5">
@@ -79,36 +79,36 @@ const Categories = () => {
           </div>
 
           {/* middle column */}
-          <div className="sectionTwo lg:flex-1 flex flex-col justify-between gap-5 sm:gap-6">
-            <div className="cardTwo">
-              <div className="imageCard hover-lift group bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
-                <Link to="/shop" className="block">
+          <div className="sectionTwo lg:flex-1 flex flex-col gap-5 sm:gap-6">
+            <div className="cardTwo flex-1 min-h-0">
+              <div className="imageCard hover-lift group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
+                <Link to="/shop" className="block h-full">
                   <Image
                     imageSrc={categoryTwo}
                     imageAlt="Accessories category"
-                    className="w-full object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </Link>
               </div>
             </div>
 
-            <div className="infoSection grid grid-cols-2 gap-4 sm:gap-5 text-[#111111]">
+            <div className="infoSection grid grid-cols-2 gap-4 sm:gap-5 text-[#111111] shrink-0">
               {/* new arrivals card */}
               <Link to="/shop" className="block">
-                <div className="infoOne h-full p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] group bg-[#D2F25C] hover:bg-[#111111] ease-in-out duration-400 flex flex-col justify-between">
+                <div className="infoOne h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#D2F25C] hover:bg-[#111111] ease-in-out duration-400 flex flex-col justify-between">
                   <div className="text pb-5 sm:pb-6 text-[#111111] group-hover:text-white">
-                    <p className="font-lume font-semibold text-[12px] sm:text-[15px] uppercase">
+                    <p className="font-lume font-semibold text-[12px] sm:text-[14px] uppercase">
                       Just landed
                     </p>
-                    <h3 className="font-instrument font-medium text-[32px] sm:text-[44px] leading-[1.08] tracking-[-1px] mt-1">
+                    <h3 className="font-instrument font-medium text-[32px] sm:text-[42px] leading-[1.08] tracking-[-1px] mt-1">
                       New <br /> arrivals
                     </h3>
                   </div>
-                  <div className="bottom flex items-center justify-between sm:justify-start gap-x-2">
-                    <p className="font-lume font-semibold text-[13px] sm:text-[16px] group-hover:text-white">
+                  <div className="bottom flex items-center justify-between gap-x-2">
+                    <p className="font-lume font-semibold text-[13px] xl:text-[15px] whitespace-nowrap group-hover:text-white">
                       120 new styles
                     </p>
-                    <span className="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 bg-[#111111] text-[#D8F352] rounded-full shrink-0 group-hover:bg-[#D8F352] group-hover:text-[#111111] transition-colors ease-in-out duration-450">
+                    <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-[#111111] text-[#D8F352] rounded-full shrink-0 group-hover:bg-[#D8F352] group-hover:text-[#111111] transition-colors ease-in-out duration-450">
                       <FiArrowUpRight size={17} />
                     </span>
                   </div>
@@ -117,20 +117,20 @@ const Categories = () => {
 
               {/* gift cards card */}
               <Link to="/shop" className="block">
-                <div className="infoTwo h-full p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] group bg-[#111111] hover:bg-[#D2F25C] ease-in-out duration-400 flex flex-col justify-between">
+                <div className="infoTwo h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#111111] hover:bg-[#D2F25C] ease-in-out duration-400 flex flex-col justify-between">
                   <div className="text pb-5 sm:pb-6 text-white group-hover:text-[#111111]">
-                    <p className="font-lume font-semibold text-[12px] sm:text-[15px] uppercase">
+                    <p className="font-lume font-semibold text-[12px] sm:text-[14px] uppercase">
                       The perfect gift
                     </p>
-                    <h3 className="font-instrument font-medium text-[32px] sm:text-[44px] leading-[1.08] tracking-[-1px] mt-1">
+                    <h3 className="font-instrument font-medium text-[32px] sm:text-[42px] leading-[1.08] tracking-[-1px] mt-1">
                       Gift <br /> cards
                     </h3>
                   </div>
-                  <div className="bottom flex items-center justify-between sm:justify-start gap-x-2">
-                    <p className="font-lume font-semibold text-[13px] sm:text-[16px] group-hover:text-[#111111] text-white">
+                  <div className="bottom flex items-center justify-between gap-x-2">
+                    <p className="font-lume font-semibold text-[13px] xl:text-[15px] whitespace-nowrap group-hover:text-[#111111] text-white">
                       From $25
                     </p>
-                    <span className="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 bg-[#D2F25C] text-[#111111] rounded-full shrink-0 group-hover:bg-[#111111] group-hover:text-[#D2F25C] transition-colors ease-in-out duration-450">
+                    <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-[#D2F25C] text-[#111111] rounded-full shrink-0 group-hover:bg-[#111111] group-hover:text-[#D2F25C] transition-colors ease-in-out duration-450">
                       <FiArrowUpRight size={17} />
                     </span>
                   </div>
@@ -152,9 +152,9 @@ const Categories = () => {
 
               <Link
                 to="/shop"
-                className="productPreview block bg-white/80 backdrop-blur-md border border-white rounded-2xl sm:rounded-3xl absolute bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 p-2 sm:p-2.5"
+                className="productPreview block bg-white/80 backdrop-blur-md border border-white rounded-2xl sm:rounded-3xl absolute bottom-4 left-4 right-4 lg:bottom-5 lg:left-5 lg:right-5 p-2 sm:p-2.5"
               >
-                <Flex className="gap-x-3 sm:gap-x-3.5 justify-between sm:justify-start">
+                <Flex className="gap-x-3 justify-between">
                   <div className="flex items-center gap-x-3">
                     <div className="productImage bg-[#D8B696] rounded-xl w-13 h-13 sm:w-16 sm:h-16 shrink-0" />
                     <div className="info flex flex-col gap-y-0.5">
