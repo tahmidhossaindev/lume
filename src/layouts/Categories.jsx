@@ -94,8 +94,8 @@ const Categories = () => {
 
             <div className="infoSection grid grid-cols-2 gap-4 sm:gap-5 text-[#111111] shrink-0">
               {/* new arrivals card */}
-              <Link to="/shop" className="block">
-                <div className="infoOne h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#D2F25C] hover:bg-[#111111] ease-in-out duration-400 flex flex-col justify-between">
+              <Link to="/shop" className="block rounded-[24px] sm:rounded-[28px] hover-lift">
+                <div className="infoOne h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#D2F25C] hover:bg-[#111111] transition-colors ease-in-out duration-400 flex flex-col justify-between">
                   <div className="text pb-5 sm:pb-6 text-[#111111] group-hover:text-white">
                     <p className="font-lume font-semibold text-[12px] sm:text-[14px] uppercase">
                       Just landed
@@ -116,8 +116,8 @@ const Categories = () => {
               </Link>
 
               {/* gift cards card */}
-              <Link to="/shop" className="block">
-                <div className="infoTwo h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#111111] hover:bg-[#D2F25C] ease-in-out duration-400 flex flex-col justify-between">
+              <Link to="/shop" className="block rounded-[24px] sm:rounded-[28px] hover-lift">
+                <div className="infoTwo h-full p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] group bg-[#111111] hover:bg-[#D2F25C] transition-colors ease-in-out duration-400 flex flex-col justify-between">
                   <div className="text pb-5 sm:pb-6 text-white group-hover:text-[#111111]">
                     <p className="font-lume font-semibold text-[12px] sm:text-[14px] uppercase">
                       The perfect gift
