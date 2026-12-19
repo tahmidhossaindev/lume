@@ -10,7 +10,7 @@ const Services = () => {
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           {/* shipping */}
-          <div className="cardOne bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="cardOne hover-lift bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             <div className="iconPart bg-[#D2F25C] rounded-2xl p-5 mb-5 w-fit">
               <RiTruckLine className="font-bold text-[24px]" />
             </div>
@@ -25,7 +25,7 @@ const Services = () => {
           </div>
 
           {/* returns */}
-          <div className="cardTwo bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="cardTwo hover-lift bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             <div className="iconPart bg-[#D2F25C] rounded-2xl p-5 mb-5 w-fit">
               <MdOutlineRefresh className="font-bold text-[24px]" />
             </div>
@@ -40,7 +40,7 @@ const Services = () => {
           </div>
 
           {/* checkout security */}
-          <div className="cardThree bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="cardThree hover-lift bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             <div className="iconPart bg-[#D2F25C] rounded-2xl p-5 mb-5 w-fit">
               <MdOutlineSecurity className="font-bold text-[24px]" />
             </div>
@@ -55,7 +55,7 @@ const Services = () => {
           </div>
 
           {/* customer support */}
-          <div className="cardFour bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="cardFour hover-lift bg-white rounded-3xl p-7 sm:p-8 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             <div className="iconPart bg-[#D2F25C] rounded-2xl p-5 mb-5 w-fit">
               <BiSupport className="font-bold text-[24px]" />
             </div>

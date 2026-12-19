@@ -23,7 +23,7 @@ const Banner = () => {
         <Container>
           <div className="flex flex-col lg:flex-row justify-between items-stretch gap-5 lg:gap-6">
             {/* left text card */}
-            <div className="card flex-1 bg-white rounded-3xl sm:rounded-4xl p-6 sm:p-10 lg:p-12 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between">
+            <div className="card hero-enter flex-1 bg-white rounded-3xl sm:rounded-4xl p-6 sm:p-10 lg:p-12 text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between">
               <div className="first flex flex-col gap-y-5 sm:gap-y-6 mb-10 lg:mb-24">
                 {/* new collection badge */}
                 <div className="badge w-fit bg-[#F4F1EA] rounded-[99px] flex font-lume font-medium text-[13px] sm:text-[15px] pl-1.5 pr-3 sm:pl-2 sm:pr-3.5 py-1.5 gap-x-2 items-center">
@@ -96,7 +96,10 @@ const Banner = () => {
             </div>
 
             {/* right image card */}
-            <div className="imageSection flex-1">
+            <div
+              className="imageSection hero-enter flex-1"
+              style={{ animationDelay: '120ms' }}
+            >
               <div className="imageCard group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
                 <Link to="/shop" className="block h-full">
                   <Image

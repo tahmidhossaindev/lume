@@ -42,7 +42,7 @@ const Categories = () => {
         <div className="flex flex-col lg:flex-row justify-between gap-6 items-stretch">
           {/* left card */}
           <div className="cardOne lg:flex-1">
-            <div className="imageCard group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
+            <div className="imageCard hover-lift group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
               <Link to="/shop" className="block h-full">
                 <Image
                   imageSrc={categoryOne}
@@ -81,7 +81,7 @@ const Categories = () => {
           {/* middle column */}
           <div className="sectionTwo lg:flex-1 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="cardTwo">
-              <div className="imageCard group bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
+              <div className="imageCard hover-lift group bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
                 <Link to="/shop" className="block">
                   <Image
                     imageSrc={categoryTwo}
@@ -141,7 +141,7 @@ const Categories = () => {
 
           {/* right card */}
           <div className="cardOne lg:flex-1">
-            <div className="imageCard group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
+            <div className="imageCard hover-lift group h-full bg-white rounded-3xl sm:rounded-4xl overflow-hidden text-[#111111] shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative">
               <Link to="/shop" className="block h-full">
                 <Image
                   imageSrc={categoryThree}

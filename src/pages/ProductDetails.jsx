@@ -17,6 +17,7 @@ import Flex from '../components/Flex'
 import Image from '../components/common/Image'
 import Breadcrumb from '../components/common/Breadcrumb'
 import StarRating from '../components/common/StarRating'
+import Reveal from '../components/common/Reveal'
 import {
   Accordion,
   AccordionContent,
@@ -863,7 +864,9 @@ const ProductDetails = () => {
       </section>
 
       {/* You may also like (Swiper slider) */}
-      <MayLike currentProductId={product.id} />
+      <Reveal>
+        <MayLike currentProductId={product.id} />
+      </Reveal>
 
       {/* Zoom Modal */}
       {zoomOpen && (

@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { FaInstagram, FaPinterest, FaTiktok, FaYoutube } from 'react-icons/fa'
 import Container from '../components/Container'
+import Reveal from '../components/common/Reveal'
 
 const Footer = () => {
   return (
     <section className="bg-[#111111] rounded-t-[28px] sm:rounded-t-[40px] overflow-hidden">
       <Container>
+        <Reveal>
         {/* newsletter */}
         <div className="first py-12 sm:py-16 lg:py-20 border-b border-[#2E2E2E]">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8">
@@ -257,6 +259,7 @@ const Footer = () => {
         </div>
 
         {/* watermark logo */}
+        </Reveal>
         <div className="w-full h-24 sm:h-44 lg:h-75 overflow-hidden flex justify-center">
           <h2 className="text-[#D4F354] text-[120px] sm:text-[220px] lg:text-[360px] leading-none tracking-tight select-none translate-y-2 sm:translate-y-4 font-instrument">
             lumé.

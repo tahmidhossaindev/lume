@@ -15,6 +15,7 @@ import Flex from '../components/Flex'
 import Image from '../components/common/Image'
 import QuantityStepper from '../components/common/QuantityStepper'
 import CompleteLook from '../layouts/CompleteLook'
+import Reveal from '../components/common/Reveal'
 import useCartStore from '../store/useCartStore'
 
 const FREE_SHIPPING_THRESHOLD = 75
@@ -498,7 +499,9 @@ const Cart = () => {
       </section>
 
       {/* Complete the look */}
-      <CompleteLook />
+      <Reveal>
+        <CompleteLook />
+      </Reveal>
     </>
   )
 }
